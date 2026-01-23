@@ -12,7 +12,7 @@
     },
     "dependencies": {
         "@modern-js/runtime": "2.70.2",
-        "@module-federation/modern-js": "0.22.1",
+        "@module-federation/modern-js": "0.23.0",
         "react": "19.0.0",
         "react-dom": "19.0.0"
     },

@@ -1,13 +1,24 @@
 import { useLoaderData } from '@modern-js/runtime/router';
+import { lazyLoadComponentPlugin } from '@module-federation/modern-js/react';
+import { getInstance, loadRemote } from '@module-federation/modern-js/runtime';
 import React, { Suspense, lazy } from 'react';
 import type { ConsumerData } from './page.data';
 import './page.css';
 
+const instance = getInstance();
+instance?.registerPlugins([lazyLoadComponentPlugin()]);
+
 // Lazy load the remote Welcome component via Module Federation
-const RemoteWelcome = lazy(() => import('remote/Welcome'));
+const RemoteWelcome = instance?.createLazyComponent({
+    loader: () => loadRemote('remote/Welcome'),
+    loading: <div>Loading...</div>,
+    fallback: () => <div>Failed to load remote component</div>,
+})
 
 export default function Page() {
     const data = useLoaderData() as ConsumerData;
+
+
 
     return (
         <div className="container">
